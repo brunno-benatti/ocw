@@ -1,0 +1,62 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3.5:4b",
+  "providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:18081/v1"
+      },
+      "name": "Ollama local",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "models": {
+        "qwen3.5:4b": {
+          "name": "Qwen3.5 4B (local, 16K)",
+          "modelID": "qwen3.5:4b",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 16000,
+            "input": 13952,
+            "output": 2048
+          }
+        }
+      }
+    }
+  },
+  "plugins": [
+    "-opencode.provider.ollama"
+  ],
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "provider.use",
+      "resource": "ollama",
+      "effect": "allow"
+    },
+    {
+      "action": "mcp.use",
+      "resource": "*",
+      "effect": "deny"
+    }
+  ],
+  "default_agent": "build",
+  "compaction": {
+    "auto": true,
+    "background": false,
+    "buffer": "10%",
+    "keep": {
+      "tokens": 3000
+    }
+  }
+}

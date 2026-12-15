@@ -1,0 +1,11 @@
+[Unit]
+Description=OCW - compatibilidade Ollama Windows
+
+[Service]
+Type=simple
+Environment="PATH=/usr/bin:/bin:@CURL_DIR@"
+ExecStart=/usr/bin/python3 -u "@HOME@/.local/share/ocw/compat/wsl-ollama/bridge.py"
+Restart=no
+
+[Install]
+WantedBy=default.target
